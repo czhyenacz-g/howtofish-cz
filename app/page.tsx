@@ -5,6 +5,8 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FeedbackCallout from "./components/FeedbackCallout";
 import AdSlot from "./components/AdSlot";
+import RonsoftBanner from "./components/RonsoftBanner";
+import { isRonsoftCampaignActive } from "./config/ronsoft-campaign";
 import CreatorCard from "./components/CreatorCard.tsx";
 import GameCard from "./components/GameCard.tsx";
 import GameVideoCard from "./components/GameVideoCard.tsx";
@@ -232,7 +234,8 @@ export default async function Home() {
         {/* REKLAMNÍ BANNER — jediný na homepage, mezi obsahovými bloky (UCA promotions, placement "banner"). */}
         <section className="bg-[#0a2438] px-4 py-8">
           <div className="mx-auto max-w-3xl">
-            <AdSlot pathname="/" />
+            {/* Po dobu kampaně Ronsoft Black Friday místo UCA promotion (pořád jediný banner). */}
+            {isRonsoftCampaignActive() ? <RonsoftBanner /> : <AdSlot pathname="/" />}
           </div>
         </section>
 
