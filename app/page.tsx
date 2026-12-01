@@ -234,7 +234,7 @@ export default async function Home() {
         {/* REKLAMNÍ BANNER — jediný na homepage, mezi obsahovými bloky (UCA promotions, placement "banner"). */}
         <section className="bg-[#0a2438] px-4 py-8">
           <div className="mx-auto max-w-3xl">
-            {/* Po dobu kampaně Ronsoft Black Friday místo UCA promotion (pořád jediný banner). */}
+            {/* Reklama Ronsoft místo UCA promotion (pořád jediný banner); po vypnutí v configu zpět UCA. */}
             {isRonsoftCampaignActive() ? <RonsoftBanner /> : <AdSlot pathname="/" />}
           </div>
         </section>
